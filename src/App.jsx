@@ -1,102 +1,103 @@
 import { useEffect, useState } from 'react';
-import { HashRouter, Navigate, NavLink, Route, Routes } from 'react-router-dom';
-import AboutPage from './pages/AboutPage';
+import { HashRouter, Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import HomePage from './pages/HomePage';
 import CalendarPage from './pages/CalendarPage';
 import PartnersPage from './pages/PartnersPage';
+import ContactPage from './pages/ContactPage';
 import LegacyProposalPage from './pages/LegacyProposalPage';
+import { CONTACT_EMAIL } from './data/partners';
+import SocialLinks from './components/SocialLinks';
 
 const navCopy = {
-  en: {
-    about: 'About',
-    partners: 'Partners',
-    proposal: 'Proposal',
-    calendar: 'Calendar',
-    contact: 'Contact',
-    menu: 'Menu',
-    close: 'Close',
-  },
-  ro: {
-    about: 'Despre',
-    partners: 'Parteneri',
-    proposal: 'Propunere',
-    calendar: 'Calendar',
-    contact: 'Contact',
-    menu: 'Meniu',
-    close: 'Inchide',
-  },
+  en: { home: 'Driver', season: 'Season', partners: 'Partners', contact: 'Contact', cta: 'Partner with us', menu: 'Menu', close: 'Close', rights: 'All rights reserved.', enquiries: 'Partnership enquiries' },
+  ro: { home: 'Pilot', season: 'Sezon', partners: 'Parteneri', contact: 'Contact', cta: 'Devino partener', menu: 'Meniu', close: 'Închide', rights: 'Toate drepturile rezervate.', enquiries: 'Parteneriate' },
 };
 
-function Navbar({ language, onLanguageChange }) {
-  const copy = navCopy[language] ?? navCopy.en;
-  const [menuOpen, setMenuOpen] = useState(false);
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  return null;
+}
 
-  const closeMenu = () => setMenuOpen(false);
+function Navbar({ language, onLanguageChange }) {
+  const t = navCopy[language];
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  const link = ({ isActive }) => `nav-link${isActive ? ' active' : ''}`;
 
   return (
-    <header className="app-nav-wrap">
-      <nav className={`app-nav${menuOpen ? ' menu-open' : ''}`}>
-        <div className="app-nav-top">
-          <div className="brand-cluster">
-            <NavLink className="brand" to="/" onClick={closeMenu}>
-              <img src="/images/logo.png" alt="" className="brand-mark" aria-hidden="true" />
-              <span>Alexandru Radita</span>
-            </NavLink>
-            <div className="brand-socials" aria-label="Social profiles">
-              <a href="https://www.instagram.com/alexraditaracing/" target="_blank" rel="noreferrer" className="social-icon" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5Zm8.88 1.12a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
-                </svg>
-              </a>
-              <a href="https://www.tiktok.com/@alexradita_" target="_blank" rel="noreferrer" className="social-icon" aria-label="TikTok">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M14.5 3h2.1c.2 1.2.9 2.2 2 2.8.8.5 1.8.7 2.9.7V8a8 8 0 0 1-4.9-1.7v7.5a6.3 6.3 0 1 1-6.3-6.3c.4 0 .8 0 1.2.1v2a4.4 4.4 0 0 0-1.2-.2 4.4 4.4 0 1 0 4.4 4.4V3Z"/>
-                </svg>
-              </a>
-            </div>
-          </div>
+    <header className={`site-nav${scrolled || open ? ' solid' : ''}${open ? ' open' : ''}`}>
+      <div className="container nav-inner">
+        <Link className="brand" to="/">
+          <img src="/images/logo.png" alt="" aria-hidden="true" />
+          <span>Alexandru <strong>Radita</strong></span>
+        </Link>
 
-          <button
-            type="button"
-            className="nav-menu-button"
-            onClick={() => setMenuOpen((open) => !open)}
-            aria-expanded={menuOpen}
-            aria-label="Toggle navigation"
-          >
-            {menuOpen ? copy.close : copy.menu}
+        <nav className="nav-links" aria-label="Main">
+          <NavLink className={link} to="/" end>{t.home}</NavLink>
+          <NavLink className={link} to="/calendar">{t.season}</NavLink>
+          <NavLink className={link} to="/partners">{t.partners}</NavLink>
+          <NavLink className={link} to="/contact">{t.contact}</NavLink>
+        </nav>
+
+        <div className="nav-right">
+          <div className="lang-toggle" role="group" aria-label="Language">
+            {['en', 'ro'].map((code) => (
+              <button key={code} type="button" className={language === code ? 'on' : ''} onClick={() => onLanguageChange(code)}>
+                {code.toUpperCase()}
+              </button>
+            ))}
+          </div>
+          <Link className="btn btn-primary btn-sm nav-cta" to="/contact">{t.cta}</Link>
+          <button type="button" className="nav-burger" aria-expanded={open} aria-label={open ? t.close : t.menu} onClick={() => setOpen((v) => !v)}>
+            <span /><span />
           </button>
         </div>
-
-        <div className="app-nav-links">
-          <NavLink className={({ isActive }) => `app-nav-link${isActive ? ' active' : ''}`} to="/" end onClick={closeMenu}>
-            {copy.about}
-          </NavLink>
-          <NavLink className={({ isActive }) => `app-nav-link${isActive ? ' active' : ''}`} to="/partners" onClick={closeMenu}>
-            {copy.partners}
-          </NavLink>
-          <NavLink className={({ isActive }) => `app-nav-link${isActive ? ' active' : ''}`} to="/calendar" onClick={closeMenu}>
-            {copy.calendar}
-          </NavLink>
-          <NavLink className={({ isActive }) => `app-nav-link${isActive ? ' active' : ''}`} to="/contact" onClick={closeMenu}>
-            {copy.contact}
-          </NavLink>
-
-          <div className="lang-switch" aria-label="Language selection">
-            <select value={language} onChange={(event) => { onLanguageChange(event.target.value); closeMenu(); }}>
-              <option value="en">EN</option>
-              <option value="ro">RO</option>
-            </select>
-          </div>
-        </div>
-      </nav>
+      </div>
     </header>
   );
 }
 
+function Footer({ language }) {
+  const t = navCopy[language];
+  return (
+    <footer className="site-footer">
+      <div className="container footer-inner">
+        <div className="footer-brand">
+          <span className="footer-name">Alexandru <strong>Radita</strong></span>
+          <SocialLinks />
+        </div>
+        <nav className="footer-links" aria-label="Footer">
+          <Link to="/">{t.home}</Link>
+          <Link to="/calendar">{t.season}</Link>
+          <Link to="/partners">{t.partners}</Link>
+          <Link to="/contact">{t.contact}</Link>
+        </nav>
+        <div className="footer-contact">
+          <span className="footer-label">{t.enquiries}</span>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        </div>
+      </div>
+      <div className="container footer-base">
+        © {new Date().getFullYear()} Alexandru Radita. {t.rights}
+      </div>
+    </footer>
+  );
+}
+
 export default function App() {
-  const [language, setLanguage] = useState(() => {
-    const savedLanguage = localStorage.getItem('site-language');
-    return savedLanguage === 'ro' ? 'ro' : 'en';
-  });
+  const [language, setLanguage] = useState(() => (localStorage.getItem('site-language') === 'ro' ? 'ro' : 'en'));
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -105,22 +106,17 @@ export default function App() {
 
   return (
     <HashRouter>
-      <div className="app-shell">
-        <Navbar language={language} onLanguageChange={setLanguage} />
-        <div className="app-main">
-          <Routes>
-            <Route path="/" element={<AboutPage language={language} />} />
-            <Route path="/calendar" element={<CalendarPage language={language} />} />
-            <Route path="/partners" element={<PartnersPage language={language} />} />
-            <Route path="/contact" element={<AboutPage language={language} focusContact />} />
-            <Route path="/proposal" element={<LegacyProposalPage language={language} />} />
-
-            <Route path="/media-kit" element={<Navigate to="/contact" replace />} />
-            <Route path="/legacy" element={<Navigate to="/proposal" replace />} />
-            <Route path="/news" element={<Navigate to="/" replace />} />
-          </Routes>
-        </div>
-      </div>
+      <ScrollToTop />
+      <Navbar language={language} onLanguageChange={setLanguage} />
+      <Routes>
+        <Route path="/" element={<HomePage language={language} />} />
+        <Route path="/calendar" element={<CalendarPage language={language} />} />
+        <Route path="/partners" element={<PartnersPage language={language} />} />
+        <Route path="/contact" element={<ContactPage language={language} />} />
+        <Route path="/proposal" element={<LegacyProposalPage language={language} />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+      <Footer language={language} />
     </HashRouter>
   );
 }

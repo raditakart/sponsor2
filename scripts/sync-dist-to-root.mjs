@@ -13,6 +13,7 @@ const copyTargets = [
   ['favicon.png', 'favicon.png'],
   ['assets', 'assets'],
   ['images', 'images'],
+  ['videos', 'videos'],
 ];
 
 async function pathExists(targetPath) {
