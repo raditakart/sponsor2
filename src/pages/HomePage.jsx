@@ -21,8 +21,8 @@ const copy = {
     profileTitle: 'The Driver',
     bio: [
       'Alexandru Radita is a Romanian karting driver competing in KZ2, the gearbox category, in the Romanian Karting Masters. He drove a kart for the first time in February 2024, aged 12, and within months was among the fastest drivers in local competition.',
-      'Following a professional test camp in the summer of 2024 and a year of sprint racing, he joined a competitive team in June 2025. An intensive programme of five test days a week prepared him for his debut in Rotax Max Challenge Romania, where he scored a top-eight finish in his first Final and qualified inside the top seven at every remaining round of his rookie season.',
-      'In early 2026 he made his international debut in Italy, at the ROK Winter Trophy in Lonato and the RMC Central & Eastern Europe round in Jesolo, in fields of more than 70 drivers. After a break from racing to focus on his school exams, he returned in the autumn with a step up to KZ2 and a new championship. At Round 6 of the Romanian Karting Masters in Prejmer he showed front-running pace, leading part of a race and finishing third in class in Heat 2.',
+      'Following a professional test camp in the summer of 2024 and a year of sprint racing, he joined a competitive team in June 2025. An intensive programme of five test days a week prepared him for his debut in Rotax Max Challenge Romania, where he finished eighth in his first Final and took a best result of sixth overall at Round 4.',
+      'In early 2026 he made his international debut in Italy, stepping up to the senior categories at the ROK Winter Trophy in Lonato and the RMC Central & Eastern Europe round in Jesolo, where the Senior MAX field numbered 76 drivers. After a break from racing to focus on his school exams, he returned in the autumn with a step up to KZ2 and a new championship. At Round 6 of the Romanian Karting Masters in Prejmer he showed front-running pace, leading part of a race and finishing third in class in Heat 2.',
       'His focus is steady development, measurable progress and long-term partnerships that support the next stage of his career.',
     ],
     facts: [
@@ -48,16 +48,16 @@ const copy = {
         title: 'Competitive Debut',
         items: [
           ['June', 'Team signing', 'Joins a competitive team after a test, followed by a five-day-a-week summer test programme.'],
-          ['Summer', 'RMC Romania debut', 'Qualifies P12 of 18 and finishes P8 in his first Final.'],
-          ['Season', 'National championship', 'Completes the national season, including the Transylvanian Trophy, qualifying inside the top seven at every remaining round.'],
+          ['Summer', 'RMC Romania debut', 'Round 3, Junior MAX. Qualifies P12 of 15 and finishes P8 in his first Final.'],
+          ['Autumn', 'Best result: P6', 'Qualifies P6 and finishes sixth overall at Round 4, then completes Round 6 in October.'],
         ],
       },
       {
         year: '2026',
         title: 'Step Up to KZ2',
         items: [
-          ['February', 'ROK Winter Trophy', 'First international event, at South Garda Karting in Lonato, Italy.'],
-          ['March', 'RMC Central & Eastern Europe', 'Jesolo, Italy. P11 in Heat 4 in a field of more than 70 drivers.'],
+          ['February', 'ROK Winter Trophy', 'First international event and Senior ROK debut, at South Garda Karting in Lonato, Italy.'],
+          ['March', 'RMC Central & Eastern Europe', 'Jesolo, Italy. Senior MAX debut in a 76-driver field, with P11 in his fourth heat.'],
           ['Spring – Summer', 'Exam break', 'Time away from racing to focus on school exams.'],
           ['October', 'KZ2 · Karting Masters, Prejmer', 'Returns in the gearbox category and a new championship. Leads part of a race and finishes third in class in Heat 2.'],
         ],
@@ -89,8 +89,8 @@ const copy = {
     profileTitle: 'Pilotul',
     bio: [
       'Alexandru Radita este un pilot român de karting care concurează în KZ2, categoria cu cutie de viteze, în Romanian Karting Masters. A condus pentru prima dată un kart în februarie 2024, la 12 ani, iar în doar câteva luni se număra printre cei mai rapizi piloți din competițiile locale.',
-      'După un test camp profesionist în vara lui 2024 și un an de curse sprint, s-a alăturat unei echipe competitive în iunie 2025. Un program intens, cu cinci zile de teste pe săptămână, l-a pregătit pentru debutul în Rotax Max Challenge România, unde a terminat în top opt în prima sa finală și s-a calificat în top șapte la toate etapele rămase din sezonul de debut.',
-      'La începutul lui 2026 a debutat internațional în Italia, la ROK Winter Trophy de la Lonato și la etapa RMC Central & Eastern Europe de la Jesolo, în grile de peste 70 de piloți. După o pauză dedicată examenelor școlare, a revenit în toamnă cu un pas important: trecerea la KZ2 și un campionat nou. La etapa 6 a Romanian Karting Masters, la Prejmer, a arătat un ritm de top, a condus o parte dintr-o cursă și a terminat pe locul trei în clasă în Manșa 2.',
+      'După un test camp profesionist în vara lui 2024 și un an de curse sprint, s-a alăturat unei echipe competitive în iunie 2025. Un program intens, cu cinci zile de teste pe săptămână, l-a pregătit pentru debutul în Rotax Max Challenge România, unde a terminat pe locul opt în prima sa finală și a obținut cel mai bun rezultat, locul șase la general, în etapa 4.',
+      'La începutul lui 2026 a debutat internațional în Italia, trecând la categoriile de seniori la ROK Winter Trophy de la Lonato și la etapa RMC Central & Eastern Europe de la Jesolo, unde grila Senior MAX a numărat 76 de piloți. După o pauză dedicată examenelor școlare, a revenit în toamnă cu un pas important: trecerea la KZ2 și un campionat nou. La etapa 6 a Romanian Karting Masters, la Prejmer, a arătat un ritm de top, a condus o parte dintr-o cursă și a terminat pe locul trei în clasă în Manșa 2.',
       'Se concentrează pe o dezvoltare constantă, progres măsurabil și parteneriate pe termen lung care să susțină următoarea etapă a carierei.',
     ],
     facts: [
@@ -116,16 +116,16 @@ const copy = {
         title: 'Debut competițional',
         items: [
           ['Iunie', 'Semnarea cu echipa', 'Se alătură unei echipe competitive după un test, urmat de un program de vară cu cinci zile de teste pe săptămână.'],
-          ['Vara', 'Debut în RMC România', 'Se califică pe P12 din 18 și termină pe P8 în prima sa finală.'],
-          ['Sezon', 'Campionatul național', 'Încheie sezonul național, inclusiv Transylvanian Trophy, calificându-se în top șapte la toate etapele rămase.'],
+          ['Vara', 'Debut în RMC România', 'Etapa 3, Junior MAX. Se califică pe P12 din 15 și termină pe P8 în prima sa finală.'],
+          ['Toamnă', 'Cel mai bun rezultat: P6', 'Se califică pe P6 și termină pe locul șase la general în etapa 4, apoi încheie etapa 6 în octombrie.'],
         ],
       },
       {
         year: '2026',
         title: 'Trecerea la KZ2',
         items: [
-          ['Februarie', 'ROK Winter Trophy', 'Primul eveniment internațional, la South Garda Karting, Lonato, Italia.'],
-          ['Martie', 'RMC Central & Eastern Europe', 'Jesolo, Italia. P11 în Manșa 4, într-o grilă de peste 70 de piloți.'],
+          ['Februarie', 'ROK Winter Trophy', 'Primul eveniment internațional și debut în Senior ROK, la South Garda Karting, Lonato, Italia.'],
+          ['Martie', 'RMC Central & Eastern Europe', 'Jesolo, Italia. Debut în Senior MAX, într-o grilă de 76 de piloți, cu P11 în a patra manșă.'],
           ['Primăvară – vară', 'Pauză pentru examene', 'O perioadă departe de curse, dedicată examenelor școlare.'],
           ['Octombrie', 'KZ2 · Karting Masters, Prejmer', 'Revine în categoria cu cutie de viteze și într-un campionat nou. Conduce o parte dintr-o cursă și termină pe locul trei în clasă în Manșa 2.'],
         ],

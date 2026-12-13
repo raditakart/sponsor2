@@ -3,37 +3,89 @@
 export const SEASON_YEAR = 2027;
 export const events = [];
 
-// Past results, newest first. Shown on the Season page under "2026 Results".
-export const pastResults = [
+// Past results by season, newest first. Shown on the Season page.
+export const pastSeasons = [
   {
-    key: 'rkm-6-2026',
-    date: '2-4 OCT 2026',
-    name: 'Romanian Karting Masters · Round 6',
-    location: 'Prejmer',
-    country: 'RO',
-    category: 'KZ2',
-    results: {
-      en: ['Qualifying: P7', 'Heat 1: P7', 'Heat 2: P4 (P3 KZ2)', 'Heat 3: P7 (P4 KZ2)', 'Heat 4: P7 (P4 KZ2)', 'Event: P4 KZ2'],
-      ro: ['Calificări: P7', 'Manșa 1: P7', 'Manșa 2: P4 (P3 KZ2)', 'Manșa 3: P7 (P4 KZ2)', 'Manșa 4: P7 (P4 KZ2)', 'Clasament: P4 KZ2'],
-    },
+    year: 2026,
+    events: [
+      {
+        key: 'rkm-6-2026',
+        date: '2-4 OCT 2026',
+        name: 'Romanian Karting Masters · Round 6',
+        location: 'Prejmer',
+        country: 'RO',
+        category: 'KZ2',
+        results: {
+          en: ['Qualifying: P7', 'Heat 1: P7', 'Heat 2: P4 (P3 KZ2)', 'Heat 3: P7 (P4 KZ2)', 'Heat 4: P7 (P4 KZ2)', 'Event: P4 KZ2'],
+          ro: ['Calificări: P7', 'Manșa 1: P7', 'Manșa 2: P4 (P3 KZ2)', 'Manșa 3: P7 (P4 KZ2)', 'Manșa 4: P7 (P4 KZ2)', 'Clasament: P4 KZ2'],
+        },
+      },
+      {
+        key: 'rmc-ce-1-2026',
+        date: '27 FEB - 1 MAR 2026',
+        name: 'RMC Central & Eastern Europe · Round 1',
+        location: 'Pista Azzurra, Jesolo',
+        country: 'IT',
+        category: 'Senior MAX',
+        results: {
+          en: ['76 drivers', 'Qualifying: P68', 'Heats: P27, P26, P28, P11', 'Pre-final: DNF', 'Event: P67'],
+          ro: ['76 de piloți', 'Calificări: P68', 'Manșe: P27, P26, P28, P11', 'Prefinală: DNF', 'Clasament: P67'],
+        },
+      },
+      {
+        key: 'rok-winter-trophy-2026',
+        date: '21-22 FEB 2026',
+        name: 'ROK Cup Winter Trophy',
+        location: 'South Garda Karting, Lonato',
+        country: 'IT',
+        category: 'Senior ROK',
+        results: {
+          en: ['35 drivers', 'Qualifying: P32', 'Heats: P32, P29, P30', 'Final: DSQ'],
+          ro: ['35 de piloți', 'Calificări: P32', 'Manșe: P32, P29, P30', 'Finală: DSQ'],
+        },
+      },
+    ],
   },
   {
-    key: 'rmc-ce-1-2026',
-    date: '27 FEB - 1 MAR 2026',
-    name: 'RMC Central & Eastern Europe 1',
-    location: 'Jesolo',
-    country: 'IT',
-    category: 'Rotax',
-    results: { en: ['Qualifying: P30', 'Race: P32'], ro: ['Calificări: P30', 'Cursă: P32'] },
-  },
-  {
-    key: 'rok-winter-trophy-2026',
-    date: '21-22 FEB 2026',
-    name: 'ROK Winter Trophy',
-    location: 'South Garda Karting, Lonato',
-    country: 'IT',
-    category: 'ROK',
-    results: { en: ['Qualifying: P32', 'Race: DSQ'], ro: ['Calificări: P32', 'Cursă: DSQ'] },
+    year: 2025,
+    events: [
+      {
+        key: 'rmc-ro-6-2025',
+        date: '24-26 OCT 2025',
+        name: 'Rotax MAX Challenge Romania · Round 6',
+        location: '',
+        country: 'RO',
+        category: 'Junior MAX',
+        results: {
+          en: ['17 drivers', 'Qualifying: P14', 'Heats: P9, P8', 'Final 1: P11', 'Final 2: P10', 'Event: P10'],
+          ro: ['17 piloți', 'Calificări: P14', 'Manșe: P9, P8', 'Finala 1: P11', 'Finala 2: P10', 'Clasament: P10'],
+        },
+      },
+      {
+        key: 'rmc-ro-4-2025',
+        date: '29-31 AUG 2025',
+        name: 'Rotax MAX Challenge Romania · Round 4',
+        location: '',
+        country: 'RO',
+        category: 'Junior MAX',
+        results: {
+          en: ['15 drivers', 'Qualifying: P6', 'Heats: DNF, P8', 'Final 1: P13', 'Final 2: P6', 'Event: P6'],
+          ro: ['15 piloți', 'Calificări: P6', 'Manșe: DNF, P8', 'Finala 1: P13', 'Finala 2: P6', 'Clasament: P6'],
+        },
+      },
+      {
+        key: 'rmc-ro-3-2025',
+        date: '1-3 AUG 2025',
+        name: 'Rotax MAX Challenge Romania · Round 3',
+        location: '',
+        country: 'RO',
+        category: 'Junior MAX',
+        results: {
+          en: ['15 drivers · Debut', 'Qualifying: P12', 'Heats: P9, P10', 'Final 1: P8', 'Final 2: P10', 'Event: P9'],
+          ro: ['15 piloți · Debut', 'Calificări: P12', 'Manșe: P9, P10', 'Finala 1: P8', 'Finala 2: P10', 'Clasament: P9'],
+        },
+      },
+    ],
   },
 ];
 

@@ -1,5 +1,5 @@
 import Reveal from '../components/Reveal';
-import { events, isFinished, pastResults, SEASON_YEAR } from '../data/season';
+import { events, isFinished, pastSeasons, SEASON_YEAR } from '../data/season';
 
 const copy = {
   en: {
@@ -12,7 +12,7 @@ const copy = {
     round: 'Rd',
     finished: 'Completed',
     scheduled: 'Upcoming',
-    pastTitle: `${SEASON_YEAR - 1} Results`,
+    pastTitle: (year) => `${year} Results`,
     disclaimer: 'Calendar subject to change.',
   },
   ro: {
@@ -25,7 +25,7 @@ const copy = {
     round: 'Et',
     finished: 'Încheiat',
     scheduled: 'Urmează',
-    pastTitle: `Rezultate ${SEASON_YEAR - 1}`,
+    pastTitle: (year) => `Rezultate ${year}`,
     disclaimer: 'Calendarul poate suferi modificări.',
   },
 };
@@ -75,30 +75,32 @@ export default function CalendarPage({ language = 'en' }) {
         </div>
       </section>
 
-      <section className="section section-alt">
-        <div className="container">
-          <Reveal>
-            <h2 className="section-title">{t.pastTitle}</h2>
-          </Reveal>
-          <ol className="race-list past-list">
-            {pastResults.map((event) => {
-              const results = event.results[language] ?? event.results.en;
-              return (
-                <Reveal as="li" key={event.key} className="race done">
-                  <div className="race-row past-row">
-                    <span className="race-date">{event.date}</span>
-                    <span className="race-name">{event.name}<small>{event.location} · {event.country}</small></span>
-                    <span className="race-status">{event.category}</span>
-                  </div>
-                  <ul className="race-results">
-                    {results.map((r) => <li key={r}>{r}</li>)}
-                  </ul>
-                </Reveal>
-              );
-            })}
-          </ol>
-        </div>
-      </section>
+      {pastSeasons.map((season, si) => (
+        <section key={season.year} className={`section${si % 2 === 0 ? ' section-alt' : ''}`}>
+          <div className="container">
+            <Reveal>
+              <h2 className="section-title">{t.pastTitle(season.year)}</h2>
+            </Reveal>
+            <ol className="race-list past-list">
+              {season.events.map((event) => {
+                const results = event.results[language] ?? event.results.en;
+                return (
+                  <Reveal as="li" key={event.key} className="race done">
+                    <div className="race-row past-row">
+                      <span className="race-date">{event.date}</span>
+                      <span className="race-name">{event.name}<small>{event.location ? `${event.location} · ` : ''}{event.country}</small></span>
+                      <span className="race-status">{event.category}</span>
+                    </div>
+                    <ul className="race-results">
+                      {results.map((r) => <li key={r}>{r}</li>)}
+                    </ul>
+                  </Reveal>
+                );
+              })}
+            </ol>
+          </div>
+        </section>
+      ))}
     </main>
   );
 }
