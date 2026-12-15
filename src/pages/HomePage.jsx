@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import Reveal from '../components/Reveal';
+import SocialVideos from '../components/SocialVideos';
 import { nextEvent, SEASON_YEAR } from '../data/season';
-import { partners } from '../data/partners';
+import { MEDIA_KIT_URL, partners } from '../data/partners';
 
 const copy = {
   en: {
@@ -71,6 +72,7 @@ const copy = {
     ctaTitle: 'Partnerships',
     ctaBody: `Partnership opportunities for the ${SEASON_YEAR} season are open, from on-kart branding to content and hospitality.`,
     ctaButton: 'Get in touch',
+    mediaKit: 'Media kit (PDF)',
   },
   ro: {
     eyebrow: 'Pilot de karting · România',
@@ -139,6 +141,7 @@ const copy = {
     ctaTitle: 'Parteneriate',
     ctaBody: `Oportunitățile de parteneriat pentru sezonul ${SEASON_YEAR} sunt deschise, de la branding pe kart la conținut și ospitalitate.`,
     ctaButton: 'Contactează-ne',
+    mediaKit: 'Media kit (PDF)',
   },
 };
 
@@ -264,7 +267,9 @@ export default function HomePage({ language = 'en' }) {
         </div>
       </section>
 
-      <section className="section section-alt">
+      <SocialVideos language={language} />
+
+      <section className="section">
         <div className="container">
           <div className="section-head-row">
             <Reveal>
@@ -289,7 +294,10 @@ export default function HomePage({ language = 'en' }) {
             <h2 className="section-title">{t.ctaTitle}</h2>
             <p>{t.ctaBody}</p>
           </div>
-          <Link className="btn btn-primary" to="/contact">{t.ctaButton}</Link>
+          <div className="cta-actions">
+            <a className="btn btn-ghost" href={MEDIA_KIT_URL} download>{t.mediaKit} ↓</a>
+            <Link className="btn btn-primary" to="/contact">{t.ctaButton}</Link>
+          </div>
         </div>
       </section>
     </main>

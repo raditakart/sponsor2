@@ -86,7 +86,7 @@ h1, h2, h3, p { margin: 0; }
 .nav-inner { height: 100%; display: flex; align-items: center; gap: 32px; }
 
 .brand { display: flex; align-items: center; gap: 12px; font-family: var(--display); font-size: 20px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
-.brand img { width: 34px; height: 34px; object-fit: contain; }
+.brand img { width: 24px; height: auto; }
 .brand strong { font-weight: 800; }
 
 .nav-links { display: flex; gap: 6px; margin-left: auto; }
@@ -319,3 +319,43 @@ h1, h2, h3, p { margin: 0; }
 }
 .hero::after { content: ''; position: absolute; inset: 0 0 auto; height: 200px; background: linear-gradient(180deg, rgba(10,11,13,0.75), transparent); pointer-events: none; }
 @media (max-width: 900px) { video.hero-media { object-position: 38% center; } }
+
+/* ───────── Social videos ───────── */
+.sv-intro { margin-top: 14px; color: var(--muted); max-width: 520px; }
+.sv-tabs { display: flex; border: 1px solid var(--line); align-self: end; }
+.sv-tabs button { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 12px 20px; font-family: var(--display); font-size: 15px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); transition: color 0.2s, background 0.2s; }
+.sv-tabs button + button { border-left: 1px solid var(--line); }
+.sv-tabs button:hover { color: var(--text); }
+.sv-tabs button.active { background: var(--text); color: var(--bg); }
+.sv-icon { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.sv-grid { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.sv-window { background: var(--bg); border: 1px solid var(--line); display: flex; flex-direction: column; min-width: 0; }
+.sv-bar { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.sv-dots { display: flex; gap: 6px; }
+.sv-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
+.sv-dots i:first-child { background: var(--red); }
+.sv-handle { display: flex; align-items: center; gap: 7px; color: var(--muted); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sv-handle .sv-icon { width: 13px; height: 13px; }
+.sv-views { margin-left: auto; font-family: var(--display); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.sv-frame { position: relative; display: block; aspect-ratio: 9 / 16; overflow: hidden; background: #000; isolation: isolate; }
+.sv-frame::before { content: ''; position: absolute; inset: -20px; background: var(--thumb) center / cover; filter: blur(18px) brightness(0.45); z-index: -1; }
+.sv-frame img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.6s var(--ease); }
+.sv-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent 35%); }
+.sv-frame:hover img { transform: scale(1.04); }
+.sv-play { position: absolute; top: 50%; left: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; display: grid; place-items: center; background: rgba(10, 11, 13, 0.55); border: 1px solid rgba(255, 255, 255, 0.35); backdrop-filter: blur(6px); transition: background 0.25s, transform 0.25s var(--ease); z-index: 1; }
+.sv-play svg { width: 26px; height: 26px; fill: #fff; margin-left: 3px; }
+.sv-frame:hover .sv-play, .sv-frame:focus-visible .sv-play { background: var(--red); border-color: var(--red); transform: scale(1.08); }
+.sv-watch { position: absolute; left: 16px; bottom: 14px; z-index: 1; font-family: var(--display); font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.sv-footer { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.sv-audience { display: flex; gap: 32px; color: var(--muted); }
+.sv-audience strong { font-family: var(--display); font-size: 28px; color: var(--text); margin-right: 4px; }
+@media (max-width: 900px) {
+  .sv-grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(78vw, 320px); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .sv-window { scroll-snap-align: start; }
+}
+
+/* ───────── Media kit buttons ───────── */
+.cta-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.cta-band .btn-ghost { border-color: rgba(255, 255, 255, 0.7); }
+.cta-band .btn-ghost:hover { background: #fff; color: var(--bg); }
+.media-kit-btn { justify-self: start; align-self: start; }

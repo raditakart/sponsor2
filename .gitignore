@@ -1,3 +1,5 @@
 node_modules
 dist
 .vite
+scripts/social/node_modules
+social-data

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alexandru Radita · Media Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0b0d; --bg-2: #121418; --bg-3: #181b20; --line: rgba(255,255,255,0.1);
+    --text: #f4f5f6; --muted: #9aa1aa; --red: #e8001d;
+    --display: 'Barlow Condensed', 'Arial Narrow', sans-serif; --body: 'Barlow', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--text); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+  /* A4 at 96 dpi */
+  .page { width: 794px; height: 1123px; position: relative; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
+  .pad { padding: 0 56px; }
+  .label { font-family: var(--display); font-size: 11px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted); }
+  .label.red { color: var(--red); display: flex; align-items: center; gap: 10px; }
+  .label.red::before { content: ''; width: 26px; height: 2px; background: var(--red); }
+  h2 { font-family: var(--display); font-weight: 800; font-size: 30px; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1; margin-top: 8px; }
+  p { font-size: 13px; line-height: 1.6; color: #c9cdd2; }
+
+  /* Cover */
+  .cover { position: relative; height: 520px; flex: none; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; }
+  .topbar { position: absolute; top: 34px; left: 56px; right: 56px; z-index: 2; display: flex; justify-content: space-between; align-items: center; }
+  .brand { font-family: var(--display); font-size: 14px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+  .brand b { font-weight: 800; }
+  .kit { font-family: var(--display); font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; background: var(--red); padding: 7px 12px; }
+  .title { position: absolute; left: 56px; bottom: 30px; z-index: 2; }
+  .title h1 { font-family: var(--display); font-weight: 800; font-size: 104px; line-height: 0.86; text-transform: uppercase; letter-spacing: -0.005em; }
+  .title h1 span { display: block; color: var(--red); }
+  .title .label { margin-bottom: 16px; color: var(--text); }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--line); margin: 0 56px; }
+  .facts div { padding: 16px 0 16px 18px; border-left: 1px solid var(--line); }
+  .facts div:first-child { border-left: 0; padding-left: 0; }
+  .facts strong { display: block; font-family: var(--display); font-size: 24px; font-weight: 700; margin-top: 4px; line-height: 1.1; }
+
+  .two { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; padding: 30px 56px 0; }
+  .two p + p { margin-top: 10px; }
+  .timeline { list-style: none; margin-top: 16px; }
+  .timeline li { display: grid; grid-template-columns: 48px 1fr; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+  .timeline .yr { font-family: var(--display); font-size: 17px; font-weight: 800; color: var(--red); line-height: 1.2; }
+  .timeline b { display: block; font-family: var(--display); font-size: 15px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; line-height: 1.2; }
+  .timeline span { font-size: 12px; color: var(--muted); line-height: 1.45; display: block; margin-top: 2px; }
+
+  .foot { margin-top: auto; padding: 18px 56px 26px; display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); }
+  .foot b { color: var(--text); font-weight: 600; }
+
+  /* Page 2 */
+  .head2 { padding: 30px 56px 0; display: flex; justify-content: space-between; align-items: center; }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); margin: 20px 56px 0; border: 1px solid var(--line); background: var(--bg-2); }
+  .stats div { padding: 16px 14px; border-left: 1px solid var(--line); }
+  .stats div:first-child { border-left: 0; }
+  .stats strong { display: block; font-family: var(--display); font-size: 32px; font-weight: 800; line-height: 1; }
+  .stats small { display: block; margin-top: 6px; font-family: var(--display); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); line-height: 1.35; }
+  .stats em { font-style: normal; color: var(--red); }
+  .note { font-size: 10px; color: var(--muted); margin: 8px 56px 0; }
+  section { padding: 20px 56px 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12px; }
+  th { text-align: left; font-family: var(--display); font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); padding: 0 8px 8px 0; border-bottom: 1px solid var(--line); }
+  td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line); color: #d5d8dc; vertical-align: top; }
+  td.ev b { display: block; font-family: var(--display); font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: 0.02em; }
+  td.ev span { color: var(--muted); font-size: 11px; }
+  td.num { font-family: var(--display); font-size: 15px; font-weight: 600; color: var(--text); white-space: nowrap; }
+  td.hl { color: var(--red); }
+  .offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .offer { background: var(--bg-2); border: 1px solid var(--line); border-top: 2px solid var(--red); padding: 14px 14px 16px; }
+  .offer b { display: block; font-family: var(--display); font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.2; }
+  .offer p { font-size: 11.5px; margin-top: 6px; line-height: 1.5; }
+  .partners { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+  .partners div { background: #000; border: 1px solid var(--line); height: 70px; display: grid; place-items: center; }
+  .partners img { max-height: 40px; max-width: 70%; filter: brightness(0) invert(1); }
+  .partners img.tall { max-height: 66px; }
+  .contact { margin: 20px 56px 0; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: var(--red); padding: 22px 26px; }
+  .contact h3 { font-family: var(--display); font-weight: 800; font-size: 26px; text-transform: uppercase; line-height: 1; }
+  .contact p { color: #fff; margin-top: 6px; font-size: 12px; }
+  .contact ul { list-style: none; text-align: right; font-size: 13px; line-height: 1.7; }
+  .contact ul b { font-family: var(--display); font-size: 17px; letter-spacing: 0.02em; }
+
+  .cover { height: 520px; }
+  .lead { font-size: 15px; line-height: 1.6; color: #d9dce0; }
+  .big { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 56px; border-block: 1px solid var(--line); }
+  .big div { padding: 18px 0 18px 18px; border-left: 1px solid var(--line); }
+  .big div:first-child { border-left: 0; padding-left: 0; }
+  .big strong { display: block; font-family: var(--display); font-size: 46px; font-weight: 800; line-height: 1; }
+  .big strong em { font-style: normal; color: var(--red); }
+  .big small { display: block; margin-top: 8px; font-family: var(--display); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); line-height: 1.4; }
+  .handles { display: flex; gap: 22px; margin: 12px 56px 0; font-size: 11px; color: var(--muted); }
+  .handles b { color: var(--text); font-weight: 600; }
+  .pillars { list-style: none; margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pillars li { background: var(--bg-2); border: 1px solid var(--line); border-left: 2px solid var(--red); padding: 12px 14px; }
+  .pillars b { display: block; font-family: var(--display); font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
+  .pillars span { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .clips { display: grid; grid-template-columns: repeat(3, 1fr) 1.15fr; gap: 12px; margin-top: 14px; }
+  .clip { background: #000; border: 1px solid var(--line); }
+  .clip img { width: 100%; height: 250px; object-fit: cover; display: block; }
+  .clip div { padding: 9px 11px; display: flex; justify-content: space-between; align-items: baseline; }
+  .clip strong { font-family: var(--display); font-size: 20px; font-weight: 800; }
+  .clip span { font-family: var(--display); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .collab { background: var(--bg-2); border: 1px solid var(--line); border-top: 2px solid var(--red); padding: 16px; display: flex; flex-direction: column; }
+  .collab img.logo { height: 30px; width: auto; align-self: flex-start; filter: brightness(0) invert(1); }
+  .collab strong { font-family: var(--display); font-size: 34px; font-weight: 800; line-height: 1; margin-top: auto; }
+  .collab p { font-size: 11.5px; line-height: 1.5; margin-top: 10px; }
+  .offers.four { grid-template-columns: repeat(2, 1fr); }
+  .track { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 12px; border: 1px solid var(--line); background: var(--bg-2); }
+  .track div { padding: 12px 14px; border-left: 1px solid var(--line); }
+  .track div:first-child { border-left: 0; }
+  .track strong { display: block; font-family: var(--display); font-size: 20px; font-weight: 700; line-height: 1.1; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ───────── Page 1 · Brand & reach ───────── -->
+<div class="page">
+  <div class="cover">
+    <img src="cover.jpg" alt="">
+    <div class="topbar">
+      <span class="brand">Alexandru <b>Radita</b></span>
+      <span class="kit">Media Kit 2027</span>
+    </div>
+    <div class="title">
+      <p class="label">KZ2 Driver · Content Creator · Romania</p>
+      <h1>Alexandru<span>Radita</span></h1>
+    </div>
+  </div>
+
+  <div class="big">
+    <div><strong>590K<em>+</em></strong><small>Views across<br>TikTok &amp; Instagram</small></div>
+    <div><strong>145.6K</strong><small>Views on his most<br>watched video</small></div>
+    <div><strong>69.7K</strong><small>Likes on<br>TikTok</small></div>
+    <div><strong>5.4K</strong><small>Followers across<br>both platforms</small></div>
+  </div>
+  <p class="handles"><span>Instagram <b>@alexraditaracing</b> · 3.9K followers</span><span>TikTok <b>@alexradita_</b> · 1.4K followers</span><span>Figures as of December 2026</span></p>
+
+  <div class="two" style="padding-top:26px">
+    <div>
+      <p class="label red">Personal brand</p>
+      <h2>On Track &amp; On Screen</h2>
+      <p class="lead" style="margin-top:14px">At 15, Alexandru races in KZ2, the gearbox class, and shares the whole journey with a fast-growing online audience.</p>
+      <p style="margin-top:10px">He drove a kart for the first time in 2024. Two years later he is competing in the Romanian Karting Masters, and his short videos regularly reach tens of thousands of karting and motorsport fans.</p>
+      <p style="margin-top:10px">His content is honest and fun: the speed, the battles, the cost and the occasional spin. That makes partner brands part of a story people actually follow, not just a logo on a kart.</p>
+    </div>
+    <div>
+      <p class="label red">Content</p>
+      <h2>What He Posts</h2>
+      <ul class="pillars">
+        <li><b>Onboard &amp; POV</b><span>Launches, overtakes and full laps from the cockpit.</span></li>
+        <li><b>Race weekends</b><span>Battles, results and the highs and lows, told as they happen.</span></li>
+        <li><b>Behind the scenes</b><span>The work, the setup and the real cost of racing.</span></li>
+        <li><b>Sim &amp; tech</b><span>Simulator training and data, including content with AIMotor.</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><b>alexradita.com</b></span>
+    <span>office@alexradita.com</span>
+    <span>01 / 02</span>
+  </div>
+</div>
+
+<!-- ───────── Page 2 · Content & partnerships ───────── -->
+<div class="page">
+  <div class="head2">
+    <span class="brand">Alexandru <b>Radita</b></span>
+    <span class="label">Media Kit 2027</span>
+  </div>
+
+  <section style="padding-top:22px">
+    <p class="label red">Top content</p>
+    <h2>Most Watched</h2>
+    <div class="clips">
+      <div class="clip"><img src="../../public/images/social/tiktok-1.jpg" alt=""><div><strong>145.6K</strong><span>TikTok views</span></div></div>
+      <div class="clip"><img src="../../public/images/social/tiktok-2.jpg" alt=""><div><strong>82.7K</strong><span>TikTok views</span></div></div>
+      <div class="clip"><img src="../../public/images/social/tiktok-3.jpg" alt=""><div><strong>62.6K</strong><span>TikTok views</span></div></div>
+      <div class="collab">
+        <span class="label">Partner collab</span>
+        <img class="logo" src="../../public/images/aimotor-clean.svg" alt="AIMotor" style="margin-top:12px">
+        <strong>5.2K</strong>
+        <p>Views on a sim-racing reel posted together with partner AIMotor on Instagram.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label red">Partnership</p>
+    <h2>Ways to Work Together</h2>
+    <div class="offers four">
+      <div class="offer"><b>Sponsored content</b><p>Dedicated videos and product integrations on TikTok and Instagram, made to fit his style.</p></div>
+      <div class="offer"><b>On-kart &amp; race-suit branding</b><p>Your logo on the kart, suit and helmet, so it appears in every onboard clip and photo.</p></div>
+      <div class="offer"><b>Brand ambassador</b><p>A long-term face for your brand among young karting and motorsport fans.</p></div>
+      <div class="offer"><b>Events &amp; hospitality</b><p>Track visits, guest experiences and appearances for your team or clients.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label red">On track</p>
+    <div class="track">
+      <div><span class="label">Category</span><strong>KZ2</strong></div>
+      <div><span class="label">Championship</span><strong>Karting Masters</strong></div>
+      <div><span class="label">KZ2 highlight</span><strong>P3 in class</strong></div>
+      <div><span class="label">Racing since</span><strong>2024 · Age 15</strong></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="label red">Supported by</p>
+    <div class="partners">
+      <div><img src="../../public/images/osteomedicare.png" alt="Osteomedicare"></div>
+      <div><img src="../../public/images/MaraLogistics.png" alt="Mara Logistics"></div>
+      <div><img src="../../public/images/aimotor-clean.svg" alt="AIMotor" style="max-height:28px"></div>
+    </div>
+  </section>
+
+  <div class="contact">
+    <div>
+      <h3>Let's work together</h3>
+      <p>Partnership opportunities for the 2027 season are open.</p>
+    </div>
+    <ul>
+      <li><b>office@alexradita.com</b></li>
+      <li>alexradita.com</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>

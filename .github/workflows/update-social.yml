@@ -1,0 +1,59 @@
+name: Update social stats
+
+# Refreshes follower, like and view counts for the website every 6 hours.
+# Results go to the "social-data" branch, which the site reads live.
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the social-data branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin social-data >/dev/null; then
+            git fetch origin social-data
+            git worktree add -B social-data social-data origin/social-data
+          else
+            git worktree add --detach social-data
+            cd social-data
+            git checkout --orphan social-data
+            git rm -rfq .
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install headless browser
+        run: |
+          npm install --prefix scripts/social --no-audit --no-fund
+          npx --prefix scripts/social playwright install --with-deps chromium
+
+      - name: Read TikTok and Instagram
+        run: node scripts/social/update-social.mjs social-data
+
+      - name: Publish changes
+        working-directory: social-data
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update social stats"
+            git push origin social-data
+          fi

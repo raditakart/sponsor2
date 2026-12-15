@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Reveal from '../components/Reveal';
-import { partners } from '../data/partners';
+import { MEDIA_KIT_URL, partners } from '../data/partners';
 import { SEASON_YEAR } from '../data/season';
 
 const copy = {
@@ -12,6 +12,7 @@ const copy = {
     ctaTitle: 'Become a Partner',
     ctaBody: `Partnership opportunities for the ${SEASON_YEAR} season are now open.`,
     ctaButton: 'Get in touch',
+    mediaKit: 'Media kit (PDF)',
   },
   ro: {
     eyebrow: 'Parteneri',
@@ -21,6 +22,7 @@ const copy = {
     ctaTitle: 'Devino partener',
     ctaBody: `Oportunitățile de parteneriat pentru sezonul ${SEASON_YEAR} sunt deschise.`,
     ctaButton: 'Contactează-ne',
+    mediaKit: 'Media kit (PDF)',
   },
 };
 
@@ -57,7 +59,10 @@ export default function PartnersPage({ language = 'en' }) {
             <h2 className="section-title">{t.ctaTitle}</h2>
             <p>{t.ctaBody}</p>
           </div>
-          <Link className="btn btn-primary" to="/contact">{t.ctaButton}</Link>
+          <div className="cta-actions">
+            <a className="btn btn-ghost" href={MEDIA_KIT_URL} download>{t.mediaKit} ↓</a>
+            <Link className="btn btn-primary" to="/contact">{t.ctaButton}</Link>
+          </div>
         </div>
       </section>
     </main>

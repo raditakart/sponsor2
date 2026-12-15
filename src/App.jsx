@@ -40,7 +40,7 @@ function Navbar({ language, onLanguageChange }) {
     <header className={`site-nav${scrolled || open ? ' solid' : ''}${open ? ' open' : ''}`}>
       <div className="container nav-inner">
         <Link className="brand" to="/">
-          <img src="/images/logo.png" alt="" aria-hidden="true" />
+          <img src="/images/logo-mark.png" alt="" aria-hidden="true" />
           <span>Alexandru <strong>Radita</strong></span>
         </Link>
 

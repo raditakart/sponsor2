@@ -11,9 +11,11 @@ const copyTargets = [
   ['legacy-page.html', 'legacy-page.html'],
   ['CNAME', 'CNAME'],
   ['favicon.png', 'favicon.png'],
+  ['og-image.jpg', 'og-image.jpg'],
   ['assets', 'assets'],
   ['images', 'images'],
   ['videos', 'videos'],
+  ['media-kit', 'media-kit'],
 ];
 
 async function pathExists(targetPath) {
